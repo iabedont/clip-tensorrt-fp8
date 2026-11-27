@@ -1,0 +1,12 @@
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.40.0
+numpy>=1.24.0
+onnx>=1.15.0
+click>=8.1.0
+rich>=13.7.0
+scipy>=1.11.0
+matplotlib>=3.8.0
+pillow>=10.0.0
+# Note: install nvidia-modelopt and tensorrt via NVIDIA PyPI wheels:
+# pip install --extra-index-url https://pypi.nvidia.com nvidia-modelopt[torch] tensorrt

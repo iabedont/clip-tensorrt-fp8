@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  clip-fp8:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: clip-tensorrt-fp8:latest
+    container_name: clip-tensorrt-fp8
+    restart: unless-stopped
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ./artifacts:/workspace/artifacts
+      - ./data:/workspace/data
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    command: ["check-gpu"]

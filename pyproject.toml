@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clip-tensorrt-fp8"
+version = "1.0.0"
+description = "Production-ready toolkit to quantize, benchmark, and deploy CLIP-ViT in FP8 using NVIDIA ModelOpt and TensorRT"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Open Source AI Contributors" }
+]
+keywords = ["nvidia", "fp8", "tensorrt", "modelopt", "clip", "quantization", "deep-learning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "transformers>=4.40.0",
+    "numpy>=1.24.0",
+    "onnx>=1.15.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "pillow>=10.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0"
+]
+
+[project.scripts]
+clip-fp8 = "clip_trt_fp8.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
