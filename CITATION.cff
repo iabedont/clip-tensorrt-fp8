@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+title: "CLIP-TensorRT-FP8: Production-Grade FP8 Quantization for Vision-Language Models"
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Bedón Torres"
+    given-names: "Iván Andrés"
+    email: iabedont@utn.edu.ec
+    affiliation: "Universidad Técnica del Norte"
+repository-code: "https://github.com/iabedont/clip-tensorrt-fp8"
+url: "https://github.com/iabedont/clip-tensorrt-fp8"
+abstract: >
+  A production-ready toolkit to quantize, benchmark, and deploy Vision-Language
+  Models (CLIP-ViT) in FP8 using NVIDIA Model Optimizer (ModelOpt) and TensorRT.
+  Achieves up to 49% memory reduction and hardware-accelerated Tensor Core speedup
+  with isolated CUDA Event benchmarking on Ada Lovelace architecture.
+keywords:
+  - FP8 quantization
+  - NVIDIA TensorRT
+  - NVIDIA ModelOpt
+  - Vision Transformers
+  - CLIP
+  - Deep Learning Optimization
+  - Ada Lovelace
+license: Apache-2.0
+version: 1.0.0
+date-released: 2026-11-27
+preferred-citation:
+  type: software
+  authors:
+    - family-names: "Bedón Torres"
+      given-names: "Iván Andrés"
+      email: iabedont@utn.edu.ec
+      affiliation: "Universidad Técnica del Norte"
+  title: "CLIP-TensorRT-FP8: Production-Grade FP8 Quantization for Vision-Language Models"
+  year: 2026
+  publisher:
+    name: "GitHub"
+  url: "https://github.com/iabedont/clip-tensorrt-fp8"
