@@ -1,36 +1,43 @@
 """
-Quickstart Example: Quantize and Benchmark CLIP-ViT in 3 Simple Steps.
+Quickstart Example: End-to-End CLIP-ViT FP8 Quantization, TensorRT Compilation & CUDA Benchmarking.
 """
 
-import torch
-from transformers import CLIPVisionModelWithProjection
-from clip_trt_fp8.quantizer import quantize_model_fp8, check_cuda_fp8_support
-from clip_trt_fp8.calibration import get_calibration_dataloader, calibration_loop
+from pathlib import Path
+import numpy as np
+
+from clip_trt_fp8.benchmark import compare_engines, evaluate_zero_shot_cifar100
+from clip_trt_fp8.builder import build_tensorrt_engine
+from clip_trt_fp8.calibration import BatchedCalibrationDataReader, get_calibration_dataloader
+from clip_trt_fp8.exporter import export_vision_to_onnx
+from clip_trt_fp8.quantizer import check_cuda_fp8_support, quantize_onnx_fp8
+
 
 def main():
-    # Step 0: Check GPU compatibility
     if not check_cuda_fp8_support():
         print("Note: Native FP8 Tensor Cores require NVIDIA Ada/Hopper/Blackwell architecture.")
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    out_dir = Path("./artifacts")
+    fp16_onnx = out_dir / "clip_vision_fp16.onnx"
+    fp8_onnx = out_dir / "clip_vision_fp8_qdq.onnx"
+    fp16_engine = out_dir / "clip_vision_fp16.engine"
+    fp8_engine = out_dir / "clip_vision_fp8.engine"
 
-    # Step 1: Load base CLIP-ViT model
-    print("\n1. Loading pretrained CLIP-ViT-L-14 vision encoder...")
-    model = CLIPVisionModelWithProjection.from_pretrained("openai/clip-vit-large-patch14").to(device)
+    # 1. Export CLIP Vision Encoder (with projection) to FP16 ONNX
+    export_vision_to_onnx("openai/clip-vit-large-patch14", output_path=fp16_onnx)
 
-    # Step 2: Get calibrated data slice (128 images from CIFAR-100)
-    print("\n2. Preparing calibration dataloader...")
-    calib_loader = get_calibration_dataloader(dataset_type="cifar100", num_samples=128, batch_size=32)
+    # 2. Calibrate and Quantize ONNX to FP8 QDQ using real CIFAR-100 images
+    calib_loader = get_calibration_dataloader(dataset_type="cifar100", num_samples=128, batch_size=4)
+    calib_reader = BatchedCalibrationDataReader(calib_loader, dtype=np.float16)
+    quantize_onnx_fp8(fp16_onnx, fp8_onnx, calibration_data_reader=calib_reader, calibration_method="max")
 
-    # Step 3: Run PTQ with ModelOpt
-    print("\n3. Quantizing to FP8 with ModelOpt...")
-    def calib_fn(m):
-        with torch.no_grad():
-            for batch in calibration_loop(calib_loader, device):
-                m(batch)
+    # 3. Compile TensorRT Engines (FP16 baseline + FP8 quantized)
+    build_tensorrt_engine(fp16_onnx, fp16_engine, precision="fp16", workspace_gb=2.0, max_batch=32)
+    build_tensorrt_engine(fp8_onnx, fp8_engine, precision="fp8", workspace_gb=2.0, max_batch=32)
 
-    quantized_model = quantize_model_fp8(model, calib_fn)
-    print("\nDone! Quantized model ready for TensorRT export.")
+    # 4. Benchmark Pure GPU Latency (CUDA Events) & Evaluate Zero-Shot Accuracy
+    compare_engines(fp16_engine, fp8_engine, batch_sizes=[1, 8, 16, 32])
+    evaluate_zero_shot_cifar100(fp16_engine, fp8_engine, batch_size=32, max_samples=1000)
+
 
 if __name__ == "__main__":
     main()

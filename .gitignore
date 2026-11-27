@@ -34,6 +34,9 @@ ENV/
 # Model & Engine checkpoints / data
 *.engine
 *.onnx
+*.onnx.data
+*.sha256
+*.cache
 *.pt
 *.bin
 *.pth
