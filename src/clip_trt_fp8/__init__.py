@@ -6,4 +6,4 @@ in FP8 using NVIDIA Model Optimizer (ModelOpt) and TensorRT.
 """
 
 __version__ = "1.0.0"
-__author__ = "Open Source AI Contributors"
+__author__ = "Iván Andrés Bedón Torres & Christopher Gerald Chavez Garzón"

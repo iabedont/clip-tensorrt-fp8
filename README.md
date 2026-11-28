@@ -166,6 +166,13 @@ This toolkit was designed to democratize multimodal AI deployment in resource-co
 
 ---
 
+## 👥 Authors & Contributors
+
+- **Iván Andrés Bedón Torres** — [@iabedont](https://github.com/iabedont) (Universidad Técnica del Norte)
+- **Christopher Gerald Chavez Garzón** — [@iCrisantay96](https://github.com/iCrisantay96) (Universidad Técnica del Norte)
+
+---
+
 ## 📄 License & Citation
 
 Distributed under the **Apache 2.0 License** — see `LICENSE` for details.

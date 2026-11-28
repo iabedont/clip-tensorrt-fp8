@@ -7,6 +7,10 @@ authors:
     given-names: "Iván Andrés"
     email: iabedont@utn.edu.ec
     affiliation: "Universidad Técnica del Norte"
+  - family-names: "Chavez Garzón"
+    given-names: "Christopher Gerald"
+    email: chris1503chavez@gmail.com
+    affiliation: "Universidad Técnica del Norte"
 repository-code: "https://github.com/iabedont/clip-tensorrt-fp8"
 url: "https://github.com/iabedont/clip-tensorrt-fp8"
 abstract: >
@@ -31,6 +35,10 @@ preferred-citation:
     - family-names: "Bedón Torres"
       given-names: "Iván Andrés"
       email: iabedont@utn.edu.ec
+      affiliation: "Universidad Técnica del Norte"
+    - family-names: "Chavez Garzón"
+      given-names: "Christopher Gerald"
+      email: chris1503chavez@gmail.com
       affiliation: "Universidad Técnica del Norte"
   title: "CLIP-TensorRT-FP8: Production-Grade FP8 Quantization for Vision-Language Models"
   year: 2026

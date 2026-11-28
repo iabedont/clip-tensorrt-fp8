@@ -10,7 +10,8 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [
-    { name = "Iván Andrés Bedón Torres" }
+    { name = "Iván Andrés Bedón Torres", email = "iabedont@utn.edu.ec" },
+    { name = "Christopher Gerald Chavez Garzón", email = "chris1503chavez@gmail.com" }
 ]
 keywords = ["nvidia", "fp8", "tensorrt", "modelopt", "clip", "quantization", "deep-learning"]
 classifiers = [
